@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SmartAPI Redirect</title>
+</head>
+<body>
+  <h2>SmartAPI Redirect Target</h2>
+  <p id="status">Waiting for auth parameters...</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const authToken = params.get("auth_token");
+    const feedToken = params.get("feed_token");
+    if (authToken || feedToken) {
+      document.getElementById("status").textContent =
+        "Tokens received in URL query parameters.";
+    }
+  </script>
+</body>
+</html>
